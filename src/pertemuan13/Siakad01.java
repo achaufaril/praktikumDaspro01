@@ -18,5 +18,18 @@ public class Siakad01 {
             }
             System.out.println("Nilai rata-rata: " + totalPerSiswa / nilai[i].length);
         }
+        System.out.println("\n========================================");
+        System.out.println("Rata-rata nilai setiap mata kuliah:");
+        
+        for (int j = 0; j < nilai[0].length; j++) {
+            double totalPerMatkul = 0;
+            
+            for (int i = 0; i < nilai.length; i++) {
+                totalPerMatkul += nilai[i][j];
+            }
+            
+            System.out.println("Mata kuliah " + (j + 1) + ": " + totalPerMatkul / nilai.length);
+        }
     }
 }
+    
