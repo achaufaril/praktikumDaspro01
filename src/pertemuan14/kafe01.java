@@ -29,19 +29,33 @@ public class kafe01 {
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
         return hargaTotal;
     }
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int diskon = 0;
+
+        // bagian A.
+        if (kodePromo.equalsIgnoreCase("DISKON50")) {
+            diskon = total * 50 / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+        // bagian B.
+        if (isMember) {
+            diskon += total * 10 / 100;
+        }
+        return diskon;
+    }
     public static void main(String[] args) {
         Scanner aufaril = new Scanner(System.in);
+        boolean isMember = true;
         Menu("Andi", true, 15);
         int totalBayar = 0;
         String tambah = null;
-        // MODIFIKASI A:
-       
+
         do {
             System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
             int pilihanMenu = aufaril.nextInt();
-            // MODIFIKASI B:
-        
-            if (pilihanMenu <1 || pilihanMenu >6) {
+
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
                 System.out.println("Menu tidak tersedia");
                 continue;
             }
@@ -56,8 +70,19 @@ public class kafe01 {
             tambah = aufaril.next();
 
         } while (tambah.equalsIgnoreCase("y"));
-        System.out.println("Total harga untuk pesanan Anda: Rp " + totalBayar);
+        // bagian C.
+        System.out.println("\nTotal harga untuk pesanan Anda: Rp " + totalBayar);
 
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = aufaril.next();
+
+        int diskon = hitungDiskon(totalBayar, kodePromo, isMember);
+        int totalHarusDibayar = totalBayar - diskon;
+
+        System.out.println("\n===== RINCIAN PEMBAYARAN =====");
+        System.out.println("Total harga : Rp " + totalBayar);
+        System.out.println("Besar diskon: Rp " + diskon);
+        System.out.println("Total bayar : Rp " + totalHarusDibayar);
         aufaril.close();
        
     }
