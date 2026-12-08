@@ -30,7 +30,19 @@ public class kafe01 {
         return hargaTotal;
     }
     public static void main(String[] args) {
-        Menu(null, true, 0);
+        Scanner aufaril = new Scanner(System.in);
+        Menu("Andi", true, 15);
+
+        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = aufaril.nextInt();
+        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = aufaril.nextInt();
+
+        int totalBayar = hitungTotalHarga01(pilihanMenu, banyakItem);
+
+        System.out.println("Total harga untuk pesanan Anda: Rp " + totalBayar);
+
+        aufaril.close();
     }
 }
     
