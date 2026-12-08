@@ -32,17 +32,34 @@ public class kafe01 {
     public static void main(String[] args) {
         Scanner aufaril = new Scanner(System.in);
         Menu("Andi", true, 15);
+        int totalBayar = 0;
+        String tambah = null;
+        // MODIFIKASI A:
+       
+        do {
+            System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+            int pilihanMenu = aufaril.nextInt();
+            // MODIFIKASI B:
+        
+            if (pilihanMenu <1 || pilihanMenu >6) {
+                System.out.println("Menu tidak tersedia");
+                continue;
+            }
 
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = aufaril.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = aufaril.nextInt();
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = aufaril.nextInt();
 
-        int totalBayar = hitungTotalHarga01(pilihanMenu, banyakItem);
+            int harga = hitungTotalHarga01(pilihanMenu, banyakItem);
+            totalBayar += harga;
 
+            System.out.print("Apakah ingin memesan menu lain? (y/n): ");
+            tambah = aufaril.next();
+
+        } while (tambah.equalsIgnoreCase("y"));
         System.out.println("Total harga untuk pesanan Anda: Rp " + totalBayar);
 
         aufaril.close();
+       
     }
 }
     
