@@ -30,22 +30,7 @@ public class kafe01 {
         return hargaTotal;
     }
     public static void main(String[] args) {
-        Scanner aufaril = new Scanner(System.in);
-
-        System.out.print("Masukkan nama pelanggan: ");
-        String nama = aufaril.nextLine();
-
-        System.out.print("Apakah Anda member? (y/n): ");
-        String status = aufaril.nextLine();
-
-        boolean isMember = status.equalsIgnoreCase("y");
-
-        System.out.print("Masukkan jam kunjung (0-23): ");
-        int jam = aufaril.nextInt();
-
-        Menu(nama, isMember, jam);
-
-        aufaril.close();
+        Menu(null, true, 0);
     }
 }
     
