@@ -1,7 +1,8 @@
 package pertemuan14;
 
 public class pengunjungkafe01 {
-    static void daftarPengujung(String... namaPengunjung) {
+    static void daftarPengunjung(String... namaPengunjung, int... nomorMeja) {
+        System.out.println("Nomor meja: " + nomorMeja);
         System.out.println("Daftar Nama Pengunjung:");
 
         for (String nama : namaPengunjung) {
@@ -10,9 +11,8 @@ public class pengunjungkafe01 {
     }
 
     public static void main(String[] args) {
-        daftarPengujung("Ali", "Budi", "Citra");
-        daftarPengujung("Andi");
-        daftarPengujung("Doni", "Eti", "Fahmi", "Galih");
+        String[] tamu = {"Ali", "Budi", "Citra"};
+        daftarPengunjung(1, tamu);
     }
 }
 
